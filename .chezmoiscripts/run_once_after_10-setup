@@ -6,8 +6,8 @@ source ~/.zshrc
 
 # Run scripts
 SCRIPTS=(
-    "$HOME/dev/newmac/defaults"
     "$HOME/dev/newmac/install_brew"
+    "$HOME/dev/newmac/defaults"
 )
 
 for script in "${SCRIPTS[@]}"; do

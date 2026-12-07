@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+#set -euo pipefail
 
 # Install Homebrew if missing
 if ! command -v brew &>/dev/null; then
@@ -20,6 +20,7 @@ PACKAGES=(
     tree
     wget
     chezmoi
+    dockutil
     mole
     exiftool
     mdcat

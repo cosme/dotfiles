@@ -1,5 +1,5 @@
 #!/bin/sh
-set -e
+#set -e
 
 # Setup TouchID in terminal
 target=/etc/pam.d/sudo_local
@@ -10,7 +10,6 @@ if [ ! -e "$target" ]; then
     sudo vi "$target"
 fi
 
-
 # Screenshots
 echo "Screenshots"
 mkdir -p ~/Pictures/Screenshots/
@@ -20,6 +19,29 @@ killall SystemUIServer
 
 # Dock
 defaults write com.apple.dock autohide -bool true
+
+## Reset Dock applications
+dockutil --remove all
+
+## Applications to pin
+apps=(
+    "/Applications/Safari.app"
+    "/System/Applications/Utilities/Terminal.app"
+    "/System/Applications/Utilities/Activity Monitor.app"
+    "/System/Applications/Apps.app"
+    "/System/Applications/System Settings.app"
+    "/System/Applications/App Store.app"
+)
+
+## Add applications
+for app in "${apps[@]}"; do
+    dockutil --add "$app" --no-restart
+done
+
+dockutil --no-restart --add "~/Downloads" --view grid --display stack
+dockutil --no-restart --add "~/Pictures/Screenshots" --view grid --display stack
+
+## Restart Dock once
 killall Dock
 
 # Sound
