@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPTS=(
+    "~/dev/newmac/defaults"
+    "~/dev/newmac/install_brew"
+)
+
+for script in "${SCRIPTS[@]}"; do
+    echo "Running $script..."
+    bash "$script"
+done
+
