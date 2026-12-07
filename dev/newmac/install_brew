@@ -22,6 +22,7 @@ PACKAGES=(
     chezmoi
     mole
     exiftool
+    mdcat
 )
 
 PACKAGES=(
