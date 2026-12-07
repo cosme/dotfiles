@@ -1,5 +1,5 @@
-#!/bin/sh
-#set -e
+#!/usr/bin/env bash
+#set -euo pipefail
 
 # Setup TouchID in terminal
 target=/etc/pam.d/sudo_local
@@ -24,8 +24,18 @@ defaults write -g AppleInterfaceStyleSwitchesAutomatically -bool true
 echo "Dock"
 defaults write com.apple.dock autohide -bool true
 
+# Locate dockutil
+if command -v dockutil >/dev/null 2>&1; then
+    DOCKUTIL="dockutil"
+elif [[ -x "/opt/homebrew/bin/dockutil" ]]; then
+    DOCKUTIL="/opt/homebrew/bin/dockutil"
+else
+    echo "Error: dockutil not found."
+    exit 1
+fi
+
 ## Reset Dock applications
-dockutil --remove all
+"$DOCKUTIL" --remove all
 
 ## Applications to pin
 apps=(
@@ -39,16 +49,19 @@ apps=(
 
 ## Add applications
 for app in "${apps[@]}"; do
-    dockutil --add "$app" --no-restart
+    "$DOCKUTIL" --add "$app" --no-restart
 done
 
 # dateadded|datemodified
-dockutil --no-restart --add "~/Downloads" --view grid --display stack --sort datemodified
-dockutil --no-restart --add "~/Pictures/Screenshots" --view grid --display stack --sort dateadded
+"$DOCKUTIL" --no-restart --add "~/Downloads" --view grid --display stack --sort datemodified
+"$DOCKUTIL" --no-restart --add "~/Pictures/Screenshots" --view grid --display stack --sort dateadded
 
 # Sound
 echo "Sound"
-sudo nvram StartupMute=%01 # Sound on startup
+## Sound on startup
+if [[ "$(nvram StartupMute 2>/dev/null)" != *"StartupMute	%01"* ]]; then
+    sudo nvram StartupMute=%01
+fi
 defaults write -g com.apple.sound.uiaudio.enabled -int 0
 defaults write -g com.apple.sound.beep.feedback -int 0
 
@@ -63,6 +76,7 @@ defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
 # Restarts
+echo "Restarts"
 killall SystemUIServer
 killall Dock
 #killall Finder
