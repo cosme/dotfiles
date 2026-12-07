@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Update shell
+source ~/.zshrc
+
+# Run scripts
 SCRIPTS=(
     "~/dev/newmac/defaults"
     "~/dev/newmac/install_brew"
