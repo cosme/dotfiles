@@ -6,4 +6,7 @@ echo "Post dotfiles scripts in: ~/dev/newmac"
 echo
 echo "Now restart the terminal/open a new shell."
 echo
+echo "Left to do:"
+echo "- Change monitor settings to 'More space'"
+echo
 
