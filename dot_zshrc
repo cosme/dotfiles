@@ -1,0 +1,6 @@
+PROMPT='%F{007}-%f-(%T)-(%n@%F{blue}%B%m%b%f)-(%~)'$'\n''%F{007}:%f: '
+
+source $HOME/.aliases.base
+
+# END dotfiles block
+

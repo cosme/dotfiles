@@ -1,0 +1,35 @@
+# Base aliases
+
+# AI aliases
+alias clauded='claude --allow-dangerously-skip-permissions'
+alias ccd='clauded'
+alias ccdp='clauded -c'
+alias ccdr='clauded --resume'
+
+# GNU ls colors
+export LS_COLORS="$(gdircolors -b)"
+
+# Directory listings
+alias ls='ls --color=auto'
+alias ll='ls -l'
+alias la='ls -A'
+alias l='ls -CF'
+alias lla='ls -l'
+
+# Navigation
+alias cd..='cd ..'
+alias s='cd ..'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias p='cd -'
+
+# Utilities
+alias md='mkdir'
+alias psa='ps aux'
+alias h='history'
+alias g='grep'
+alias t='tree'
+alias t2='tree -L 2'
+alias uuidgenl="uuidgen | tr '[:upper:]' '[:lower:]i'"
+alias pullall='for i in */.git; do (echo "→ $i:h" && cd $i/.. && git pull 2>&1 | tail -5) || echo "  ⚠️  Failed: $i:h"; done'
+
