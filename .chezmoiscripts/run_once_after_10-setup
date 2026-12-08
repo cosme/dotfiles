@@ -10,7 +10,7 @@ chmod 700 $HOME/dev/newmac/*
 SCRIPTS=(
     "$HOME/dev/newmac/install_brew"
     "$HOME/dev/newmac/defaults"
-    "$HOME/dev/newmac/post_messsage"
+    "$HOME/dev/newmac/post_message"
 )
 
 for script in "${SCRIPTS[@]}"; do
