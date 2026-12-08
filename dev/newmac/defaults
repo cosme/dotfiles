@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 #set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # Setup TouchID in terminal
 target=/etc/pam.d/sudo_local
 template=/etc/pam.d/sudo_local.template
@@ -74,6 +76,13 @@ defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool
 ## Tap behavior for the current user, including the login screen
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
+
+# Terminal
+echo "Terminal"
+P="Pro Custom"
+defaults write com.apple.Terminal "Window Settings" -dict-add "$P" "$(cat "$SCRIPT_DIR/$P.terminal")"
+defaults write com.apple.Terminal "Default Window Settings" -string "$P"
+defaults write com.apple.Terminal "Startup Window Settings" -string "$P"
 
 # Restarts
 echo "Restarts"
