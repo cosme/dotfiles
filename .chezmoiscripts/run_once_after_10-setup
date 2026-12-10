@@ -4,13 +4,15 @@ set -euo pipefail
 # Update shell
 source ~/.zshrc
 
-chmod 700 $HOME/dev/newmac/*
+POST_SCRIPTS="/dev/misc/newmac"
+
+chmod 700 $HOME$POST_SCRIPTS/*
 
 # Run scripts
 SCRIPTS=(
-    "$HOME/dev/newmac/install_brew"
-    "$HOME/dev/newmac/defaults"
-    "$HOME/dev/newmac/post_message"
+    "$HOME$POST_SCRIPTS/install_brew"
+    "$HOME$POST_SCRIPTS/defaults"
+    "$HOME$POST_SCRIPTS/post_message"
 )
 
 for script in "${SCRIPTS[@]}"; do
