@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Update shell
+source ~/.zshrc
+
+POST_SCRIPTS="/dev/misc/newmac"
+
+chmod 700 $HOME$POST_SCRIPTS/*.sh
+
+# Run scripts
+SCRIPTS=(
+    "$HOME$POST_SCRIPTS/install_brew"
+    "$HOME$POST_SCRIPTS/defaults"
+    "$HOME$POST_SCRIPTS/end_message"
+)
+
+for script in "${SCRIPTS[@]}"; do
+    bash "$script"
+done
+
