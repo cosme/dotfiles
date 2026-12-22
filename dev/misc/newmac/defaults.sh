@@ -126,6 +126,8 @@ defaults write -g NSWindowShouldDragOnGesture -bool true
 
 # TextEdit
 defaults write com.apple.TextEdit RichText -bool false
+defaults write com.apple.TextEdit NSShowAppCentricOpenPanelInsteadOfUntitledFile -bool false
+defaults write -g NSDocumentSaveNewDocumentsToCloud -bool false
 
 # Restarts
 echo "Restarts"
