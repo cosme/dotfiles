@@ -76,6 +76,8 @@ defaults -currentHost write com.apple.controlcenter WiFi -int 18
 defaults -currentHost write com.apple.controlcenter Bluetooth -int 18
 defaults -currentHost write com.apple.controlcenter Battery -int 2
 # TODO: now playing if annoying
+defaults write com.apple.TextInputMenu visible -bool false
+defaults write com.apple.TextInputMenuAgent "NSStatusItem VisibleCC Item-0" -bool false
 
 # Spotlight
 defaults write com.apple.assistant.support "Search Queries Data Sharing Status" -int 2
@@ -99,6 +101,9 @@ defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
+# Finder
+defaults write com.apple.finder ShowRecentTags -bool false
+
 # Terminal
 echo "Terminal"
 P="Pro Custom"
@@ -113,12 +118,12 @@ defaults write com.apple.TextEdit RichText -bool false
 
 # Restarts
 echo "Restarts"
-killall SystemUIServer
-killall Dock
-killall WindowManager
-#killall Finder
-killall ControlCenter
-/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u; sleep 0.5
+killall Dock; sleep 0.5
+killall SystemUIServer; sleep 0.5
+killall WindowManager; sleep 0.5
+killall ControlCenter; sleep 0.5
+killall Finder; sleep 0.5
 
 # END
 echo "Done."

@@ -1,0 +1,17 @@
+Hostname with lowercase
+
+NEW_NAME="Hello"
+LOWER_NAME="hello"
+sudo sh -c '
+scutil --set ComputerName "$1"
+scutil --set LocalHostName "$2"
+scutil --set HostName "$2"
+dscacheutil -flushcache
+' _ "$NEW_NAME" "$LOWER_NAME"
+
+Then check read:
+
+scutil --get ComputerName
+scutil --get LocalHostName
+scutil --get HostName
+hostname

@@ -23,6 +23,11 @@ alias ..='cd ..'
 alias ...='cd ../..'
 alias p='cd -'
 
+# Zsh
+alias zs='source ~/.zshrc'
+alias za='fc -pi;echo "History off."'
+alias za-off='fc -P;echo "History on."'
+
 # Utilities
 alias md='mkdir'
 alias psa='ps aux'
@@ -31,6 +36,5 @@ alias g='grep'
 alias t='tree'
 alias t2='tree -L 2'
 alias uuidgenl="uuidgen | tr '[:upper:]' '[:lower:]i'"
-alias zs='source ~/.zshrc'
 alias pullall='for i in */.git; do (echo "→ $i:h" && cd $i/.. && git pull 2>&1 | tail -5) || echo "  ⚠️  Failed: $i:h"; done'
 
