@@ -115,6 +115,9 @@ defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
 # Finder view settings
 defaults write com.apple.finder FXPreferredGroupBy -string "Name"
 
+# Finder toolbar
+defaults write com.apple.finder "NSToolbar Configuration Browser" "$(cat "$SCRIPT_DIR/config/finder-toolbar.plist")"
+
 # Terminal
 echo "Terminal"
 P="Pro Custom"
