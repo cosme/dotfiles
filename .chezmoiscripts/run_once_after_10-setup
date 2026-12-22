@@ -6,7 +6,7 @@ source ~/.zshrc
 
 POST_SCRIPTS="/dev/misc/newmac"
 
-chmod 700 $HOME$POST_SCRIPTS/*.sh
+#chmod 700 $HOME$POST_SCRIPTS/*.sh
 
 # Run scripts
 SCRIPTS=(
