@@ -15,3 +15,4 @@ scutil --get ComputerName
 scutil --get LocalHostName
 scutil --get HostName
 hostname
+

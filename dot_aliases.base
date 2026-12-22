@@ -24,7 +24,7 @@ alias ...='cd ../..'
 alias p='cd -'
 
 # Zsh
-alias zs='source ~/.zshrc'
+alias zs='source ~/.zshrc;echo "Sourcing zshrc."'
 alias za='fc -pi;echo "History off."'
 alias za-off='fc -P;echo "History on."'
 

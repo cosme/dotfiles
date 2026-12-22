@@ -101,8 +101,19 @@ defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool
 defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 defaults write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 
-# Finder
+# Finder global settings
+## Home folder by default
+defaults write com.apple.finder NewWindowTarget -string "PfHm"
 defaults write com.apple.finder ShowRecentTags -bool false
+## Advanced section
+defaults write -g AppleShowAllExtensions -bool true
+defaults write com.apple.finder FXRemoveOldTrashItems -bool true
+defaults write com.apple.finder _FXSortFoldersFirst -bool true
+## Search in current folder by default
+defaults write com.apple.finder FXDefaultSearchScope -string "SCcf"
+
+# Finder view settings
+defaults write com.apple.finder FXPreferredGroupBy -string "Name"
 
 # Terminal
 echo "Terminal"
